@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - feature/devops
   pull_request:
     branches:
       - main
+      - feature/devops
 
 jobs:
   build-and-test:
@@ -25,7 +27,7 @@ jobs:
         run: npm install
 
       - name: Test
-        run: npm test --if-present
+        run: npm test
 
       - name: Build Docker image
         run: docker build -t express-hello-world:ci .
